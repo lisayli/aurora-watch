@@ -1,14 +1,14 @@
-package com.auroratracker.backend.services;
+package com.auroratracker.backend.services.spaceweather;
 
 import com.auroratracker.backend.dtos.AuroraDataDTO;
 import com.auroratracker.backend.models.space.weatherfactors.Dst;
 import com.auroratracker.backend.models.space.weatherfactors.IMFData;
 import com.auroratracker.backend.models.space.weatherfactors.KPIndex;
 import com.auroratracker.backend.models.space.weatherfactors.SolarWind;
-import com.auroratracker.backend.services.weatherfactors.DstService;
-import com.auroratracker.backend.services.weatherfactors.IMFService;
-import com.auroratracker.backend.services.weatherfactors.KPIndexService;
-import com.auroratracker.backend.services.weatherfactors.SolarWindService;
+import com.auroratracker.backend.services.spaceweather.weatherfactors.DstService;
+import com.auroratracker.backend.services.spaceweather.weatherfactors.IMFService;
+import com.auroratracker.backend.services.spaceweather.weatherfactors.KPIndexService;
+import com.auroratracker.backend.services.spaceweather.weatherfactors.SolarWindService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

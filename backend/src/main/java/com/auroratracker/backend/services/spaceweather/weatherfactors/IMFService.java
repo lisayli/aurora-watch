@@ -1,16 +1,13 @@
-package com.auroratracker.backend.services.weatherfactors;
+package com.auroratracker.backend.services.spaceweather.weatherfactors;
 
 import com.auroratracker.backend.common.DateAndTime;
 import com.auroratracker.backend.models.space.weatherfactors.IMFData;
-import com.auroratracker.backend.models.space.weatherfactors.KPIndex;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-
-import java.util.Optional;
 
 @Service
 public class IMFService {

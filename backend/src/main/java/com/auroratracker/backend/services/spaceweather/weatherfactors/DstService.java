@@ -1,19 +1,14 @@
-package com.auroratracker.backend.services.weatherfactors;
+package com.auroratracker.backend.services.spaceweather.weatherfactors;
 
 
 import com.auroratracker.backend.common.DateAndTime;
 import com.auroratracker.backend.models.space.weatherfactors.Dst;
-import com.auroratracker.backend.models.space.weatherfactors.IMFData;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-
-import java.util.Optional;
 
 @Service
 public class DstService {

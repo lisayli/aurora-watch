@@ -1,4 +1,4 @@
-package com.auroratracker.backend.services.weatherfactors;
+package com.auroratracker.backend.services.spaceweather.weatherfactors;
 
 import com.auroratracker.backend.common.DateAndTime;
 import com.auroratracker.backend.models.space.weatherfactors.KPIndex;

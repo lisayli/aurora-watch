@@ -1,4 +1,4 @@
-package com.auroratracker.backend.services;
+package com.auroratracker.backend.services.spaceweather;
 
 import com.auroratracker.backend.models.space.weatherfactors.Dst;
 import com.auroratracker.backend.models.space.weatherfactors.IMFData;

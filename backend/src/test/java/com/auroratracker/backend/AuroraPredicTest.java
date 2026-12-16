@@ -1,13 +1,6 @@
 package com.auroratracker.backend;
 
 
-import com.auroratracker.backend.models.space.weatherfactors.Dst;
-import com.auroratracker.backend.models.space.weatherfactors.IMFData;
-import com.auroratracker.backend.models.space.weatherfactors.KPIndex;
-import com.auroratracker.backend.models.space.weatherfactors.SolarWind;
-import com.auroratracker.backend.services.AuroraScoreCalculator;
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AuroraPredicTest {
