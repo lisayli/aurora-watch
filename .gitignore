@@ -1,0 +1,36 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Maven
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Java
+*.class
+*.war
+*.ear
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+*.log.*
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
