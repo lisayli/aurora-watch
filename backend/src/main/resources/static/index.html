@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Watch • Norrsken</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@8.4.3/dist/ionic/ionic.esm.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf4fb;background:#08121e;font:16px/1.5 system-ui}
+main{max-width:740px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{margin-bottom:20px;font-weight:650}small,a{color:#a7bacd}section{background:#101f30;border:1px solid #25394b;border-radius:22px;padding:20px;margin:14px 0}
+#sky{background:radial-gradient(ellipse at 92% -20%,#188e86,transparent 58%),linear-gradient(125deg,#102039,#232248)}
+h1{font-size:30px;line-height:1.15;margin:12px 0}h2{font-size:19px;margin:0 0 8px}b{color:#83f5d6}p{margin:8px 0}
+button,ion-button{--background:#204153;--color:white;--border-radius:16px;text-transform:none;font:inherit;cursor:pointer}
+button,ion-button:not(:defined){border:1px solid #39576b;border-radius:16px;background:#193347;color:white;padding:9px 13px}
+#values{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+#values span{background:#07152988;padding:12px;border-radius:14px}strong{display:block;font-size:20px}
+#map{overflow:hidden;position:relative;height:245px;border-radius:14px;margin:12px 0;background:#21394b}#map a{color:#125d82}
+article{border-top:1px solid #314151;padding:12px 0}summary{cursor:pointer}footer{font-size:13px;color:#a7bacd}
+</style>
+<main>
+<header><span>✦ &nbsp; Aurora Watch</span><button id="refresh">Uppdatera ↻</button></header>
+<section id="sky">
+<small>RYMDVÄDER • NOAA</small>
+<h1 id="activity">Hämtar mätvärden…</h1>
+<small id="stamp"></small>
+<div id="values"></div>
+</section>
+<section>
+<div class="row"><h2 id="place">Luleå</h2><ion-button id="gps">Min position</ion-button></div>
+<p id="cloud" aria-live="polite"></p>
+<div id="map" aria-label="Välj plats på kartan">Laddar karta…</div>
+<small>Tryck på kartan för lokalt väder. GPS avrundas till två decimaler. Platsen delas med Open-Meteo och kartområdet med OpenStreetMap.</small>
+</section>
+<section><small>NASA DONKI • MODELLPROGNOS</small><h2>Solutkast på väg mot jorden</h2>
+<div id="arrivals"></div>
+<details><summary>Senaste analyserade solutkast</summary><div id="recent"></div></details>
+<small>Beräknade tider är osäkra. Hastigheten avser utkastet vid solen. En möjlig träff garanterar inget norrsken.</small>
+</section>
+<footer>Aktivitetsnivån bygger på Aurora Watchs egna gränsvärden. Moln och dagsljus visas separat. Tider i svensk tid.<br>
+<a href="https://www.swpc.noaa.gov/">NOAA</a> · <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/">NASA DONKI</a> · <a href="https://open-meteo.com/">Väder från Open-Meteo</a></footer>
+</main>
+<script defer src="watch.js"></script>
+</html>
