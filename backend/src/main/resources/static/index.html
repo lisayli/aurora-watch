@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Aurora Watch • Norrsken</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script defer
+            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script type="module"
+            src="https://cdn.jsdelivr.net/npm/@ionic/core@8.4.3/dist/ionic/ionic.esm.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: #eaf4fb;
+            background: #08121e;
+            font: 16px/1.5 system-ui;
+        }
+
+        main {
+            max-width: 740px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        header, .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        header {
+            margin-bottom: 20px;
+            font-weight: 650;
+        }
+
+        small, a {
+            color: #a7bacd;
+        }
+
+        section {
+            background: #101f30;
+            border: 1px solid #25394b;
+            border-radius: 22px;
+            padding: 20px;
+            margin: 14px 0;
+        }
+
+        #sky {
+            background:
+                    radial-gradient(ellipse at 92% -20%, #188e86, transparent 58%),
+                    linear-gradient(125deg, #102039, #232248);
+        }
+
+        h1 {
+            font-size: 30px;
+            line-height: 1.15;
+            margin: 12px 0;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        b {
+            color: #83f5d6;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        button, ion-button {
+            --background: #204153;
+            --color: white;
+            --border-radius: 16px;
+            text-transform: none;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button, ion-button:not(:defined) {
+            border: 1px solid #39576b;
+            border-radius: 16px;
+            background: #193347;
+            color: white;
+            padding: 9px 13px;
+        }
+
+        #values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        #values span {
+            background: #07152988;
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        strong {
+            display: block;
+            font-size: 20px;
+        }
+
+        #map {
+            overflow: hidden;
+            position: relative;
+            height: 245px;
+            border-radius: 14px;
+            margin: 12px 0;
+            background: #21394b;
+        }
+
+        #map a {
+            color: #125d82;
+        }
+
+        #visibility {
+            margin-top: 8px;
+            font-size: 22px;
+        }
+
+        article {
+            border-top: 1px solid #314151;
+            padding: 12px 0;
+        }
+
+        details {
+            margin: 12px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #b6ccdf;
+            font-size: 14px;
+        }
+
+        details p {
+            font-size: 14px;
+            color: #b6ccdf;
+        }
+
+        footer {
+            font-size: 13px;
+            color: #a7bacd;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <!-- Sidhuvud -->
+    <header>
+        <span>✦ &nbsp; Aurora Watch</span>
+        <button id="refresh">Uppdatera ↻</button>
+    </header>
+
+    <!-- Globalt rymdväder -->
+    <section id="sky">
+        <small>GLOBALT RYMDVÄDER</small>
+
+        <h1 id="activity">Hämtar mätvärden…</h1>
+
+        <small id="stamp"></small>
+
+        <div id="values"></div>
+    </section>
+
+    <!-- Lokal norrskensprognos -->
+    <section>
+        <div class="row">
+            <h2 id="place">Luleå</h2>
+            <ion-button id="gps">Min position</ion-button>
+        </div>
+
+        <small>LOKAL NORRSKENSPROGNOS • NOAA OVATION</small>
+
+        <h2 id="visibility" aria-live="polite"></h2>
+
+        <p id="oval"></p>
+        <p id="cloud" aria-live="polite"></p>
+
+        <details>
+            <summary>Hur fungerar prognosen?</summary>
+
+            <p>
+                Prognosen baseras på var norrsken förväntas
+                uppstå, hur molnigt det är och hur mörkt
+                det är på din plats.
+            </p>
+
+            <p>
+                Norrsken kan även synas vid horisonten.
+                Prognosen är en uppskattning och ingen garanti.
+            </p>
+
+            <p>
+                Signalstyrkan anges på en skala från 0 till 100.
+                Värdet motsvarar inte sannolikheten i procent
+                att du ser norrsken.
+            </p>
+        </details>
+
+        <p id="gpsMessage" role="status"></p>
+
+        <!-- Interaktiv karta -->
+        <div id="map" aria-label="Välj plats på kartan">
+            Laddar kartan…
+        </div>
+
+        <small>
+            Tryck på kartan för att se prognosen för en annan plats.
+        </small>
+
+        <details>
+            <summary>Hur används min position?</summary>
+
+            <p>
+                Dina koordinater avrundas till två decimaler
+                och delas med Open-Meteo för att hämta lokalt
+                väder. Kartområdet delas med OpenStreetMap.
+            </p>
+        </details>
+    </section>
+
+    <!-- Inkommande solutkast -->
+    <section>
+        <small>SOLAKTIVITET</small>
+
+        <h2>Solutkast som kan nå jorden</h2>
+
+        <div id="arrivals"></div>
+
+        <details>
+            <summary>Vad är ett solutkast?</summary>
+
+            <p>
+                Ett solutkast (CME) är ett stort moln av
+                elektriskt laddade partiklar och magnetfält
+                som kastas ut från solen.
+            </p>
+
+            <p>
+                Om det träffar jorden kan det öka chanserna
+                för norrsken, även längre söderut.
+            </p>
+        </details>
+
+        <details>
+            <summary>Senaste observerade solutkast</summary>
+            <div id="recent"></div>
+        </details>
+
+        <small>
+            Ankomsttiderna gäller hela jorden och är preliminära.
+            Hastigheten avser solutkastet nära solen.
+            En träff garanterar inget norrsken.
+        </small>
+    </section>
+
+    <!-- Sidfot -->
+    <footer>
+        <p>
+            Aurora Watch använder egna gränsvärden för att
+            bedöma aktiviteten. Alla tider visas i svensk tid.
+        </p>
+
+        <a href="https://www.swpc.noaa.gov/">NOAA</a>
+        ·
+        <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/">NASA DONKI</a>
+        ·
+        <a href="https://open-meteo.com/">Open-Meteo</a>
+    </footer>
+
+</main>
+
+<script defer src="watch.js"></script>
+</body>
+</html>
